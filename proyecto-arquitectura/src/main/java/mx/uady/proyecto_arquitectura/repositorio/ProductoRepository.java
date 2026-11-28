@@ -93,7 +93,7 @@ public class ProductoRepository implements CRUD<Producto> {
             producto.getCategoria(),
             producto.getId()
         );
-        if(filasAfectadas <= 0){
+        if(filasAfectadas < 1){
             // manejar error al actualizar
         }
         return producto;
