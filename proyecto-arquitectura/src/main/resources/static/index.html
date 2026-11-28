@@ -86,6 +86,12 @@
                     <button type="submit" class="botonInventario" id="botonGuardarProducto">Guardar producto</button>
                     <button type="reset" class="botonInventario" id="botonLimpiarFormulario">Limpiar formulario</button>
                 </div>
+
+                <div id="indicadorEdicion" class="indicadorEdicion" hidden>
+                    <span id="textoIndicadorEdicion"></span>
+                    <button type="button" id="botonCancelarEdicion">Cancelar</button>
+                </div>
+
             </form>
 
             <p class="mensaje" id="mensajeFormularioProducto" role="alert" aria-live="polite"></p>
@@ -123,5 +129,6 @@
 
     <script src="./js/ui.js" defer></script>
     <script src="./js/api.js" defer></script>
+    <script src="./js/tablaProductos.js" defer></script>
 </body>
 </html>

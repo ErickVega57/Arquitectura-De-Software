@@ -56,18 +56,24 @@ function agregarImagenElemento(elemento, rutaImg, claseImg, idImg, alt=""){
 function crearFilaProducto(producto) {
     const fila = document.createElement("tr");
 
+    const id = producto.id ?? producto.idProducto;
+    const nombre = producto.nombre ?? producto.nombreProducto ?? "";
+    const precio = Number(producto.precio ?? producto.precioProducto ?? 0);
+    const stock = producto.stock ?? producto.stockProducto ?? 0;
+    const categoria = producto.categoria ?? producto.categoriaProducto ?? "";
+
     fila.append(
-        crearCelda(String(producto.idProducto)),
-        crearCelda(producto.nombreProducto),
+        crearCelda(String(id)),
+        crearCelda(nombre),
         crearCelda(
-            producto.precioProducto.toLocaleString(LOCALE_MONEDA, {
+            precio.toLocaleString(LOCALE_MONEDA, {
                 style: "currency",
                 currency: FORMATO_MONEDA
             })
         ),
-        crearCelda(String(producto.stockProducto)),
-        crearCelda(producto.categoriaProducto),
-        crearCeldaAcciones(producto.idProducto)
+        crearCelda(String(stock)),
+        crearCelda(categoria),
+        crearCeldaAcciones(id)
     );
 
     return fila;
@@ -93,16 +99,33 @@ function mostrarTablaProductos(elemento, productos) {
 }
 
 function rellenarFormularioProducto(elementos, producto) {
-    elementos.inputIdProducto.value = String(producto.idProducto);
-    elementos.inputNombreProducto.value = producto.nombreProducto;
-    elementos.inputPrecioProducto.value = String(producto.precioProducto);
-    elementos.inputStockProducto.value = String(producto.stockProducto);
-    elementos.inputCategoriaProducto.value = producto.categoriaProducto;
+    const id = producto.id ?? producto.idProducto ?? "";
+    const nombre = producto.nombre ?? producto.nombreProducto ?? "";
+    const precio = producto.precio ?? producto.precioProducto ?? "";
+    const stock = producto.stock ?? producto.stockProducto ?? "";
+    const categoria = producto.categoria ?? producto.categoriaProducto ?? "";
+
+    elementos.inputIdProducto.value = String(id);
+    elementos.inputNombreProducto.value = nombre;
+    elementos.inputPrecioProducto.value = String(precio);
+    elementos.inputStockProducto.value = String(stock);
+    elementos.inputCategoriaProducto.value = categoria;
+
+    // mostrar indicador de edicion
+    elementos.textoIndicadorEdicion.textContent = `Editando producto: ${nombre} (ID: ${id})`;
+    elementos.indicadorEdicion.hidden = false;
+    elementos.botonGuardarProducto.textContent = "Actualizar producto";
 }
 
 function limpiarFormularioProducto(elementos) {
     elementos.formularioProducto.reset();
     elementos.inputIdProducto.value = "";
+
+    // ocultar edicion y restaurar boton
+    // Ocultar indicador y restaurar botón
+    elementos.textoIndicadorEdicion.textContent = "";
+    elementos.indicadorEdicion.hidden = true;
+    elementos.botonGuardarProducto.textContent = "Guardar producto";
 }
 
 window.interfazInventario = Object.freeze({
