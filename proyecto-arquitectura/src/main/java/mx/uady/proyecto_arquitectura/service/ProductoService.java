@@ -82,13 +82,13 @@ public class ProductoService {
         }
     }
 
-    private Producto categoriaValida(Producto producto){
+    private void categoriaValida(Producto producto){
         if (producto.getCategoria() == null) {
             throw new ProductoException("La categoría es obligatoria.");
         }
     }
 
-    private Producto precioValido(Producto producto){
+    private void precioValido(Producto producto){
         if (producto.getPrecio().compareTo(new BigDecimal("0.50")) < 0) {
             throw new ProductoException("El precio debe ser mayor o igual a $0.50.");
         }
