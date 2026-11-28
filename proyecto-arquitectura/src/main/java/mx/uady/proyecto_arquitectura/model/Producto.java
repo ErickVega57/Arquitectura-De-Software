@@ -9,12 +9,12 @@ public class Producto {
     private BigDecimal precio;
     private Integer stock;
     private String nombreImagen;
-    private String categoria;
+    private Categoria categoria;
 
     public Producto() {
     }
 
-    public Producto(Integer id, String nombre, BigDecimal precio, Integer stock, String nombreImagen, String categoria) {
+    public Producto(Integer id, String nombre, BigDecimal precio, Integer stock, String nombreImagen, Categoria categoria) {
         this.id = id;
         this.nombre = nombre;
         this.precio = precio;
@@ -23,7 +23,7 @@ public class Producto {
         this.categoria = categoria;
     }
 
-    public Producto(String nombre, BigDecimal precio, Integer stock, String nombreImagen, String categoria) {
+    public Producto(String nombre, BigDecimal precio, Integer stock, String nombreImagen, Categoria categoria) {
         this(null, nombre, precio, stock, nombreImagen, categoria);
     }
 
@@ -67,11 +67,11 @@ public class Producto {
         this.nombreImagen = nombreImagen;
     }
 
-    public String getCategoria() {
+    public Categoria getCategoria() {
         return categoria;
     }
 
-    public void setCategoria(String categoria) {
+    public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
     }
 }
