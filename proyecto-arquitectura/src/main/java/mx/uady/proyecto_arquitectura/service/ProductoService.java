@@ -1,9 +1,14 @@
 package mx.uady.proyecto_arquitectura.service;
 
 import java.util.List;
+import java.util.Objects;
 
+import java.math.BigDecimal;
+
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
+import mx.uady.proyecto_arquitectura.exceptions.ProductoException;
 import mx.uady.proyecto_arquitectura.model.Producto;
 import mx.uady.proyecto_arquitectura.repositorio.ProductoRepository;
 
@@ -11,6 +16,12 @@ import mx.uady.proyecto_arquitectura.repositorio.ProductoRepository;
 public class ProductoService {
 
     private final ProductoRepository repositorio;
+
+    private final List<String> formatosImagen = List.of(
+        ".png",
+        ".jpeg",
+        ".jpg"
+    ); 
 
     public ProductoService(ProductoRepository repositorio) {
         this.repositorio = repositorio;
@@ -21,47 +32,62 @@ public class ProductoService {
     }
 
     public Producto guardar(Producto producto){
-        producto = validarProducto(producto);
+        // no se valida id
+        if(!imagenEsValida(producto.getNombreImagen())){
+            throw new ProductoException("El nombre de la imágen no es válido", HttpStatus.BAD_REQUEST);
+        }
 
         return repositorio.create(producto);
     }
 
+    
     public Producto actualizaProducto(Producto producto){
-        producto = validarProducto(producto);
+        if(!imagenEsValida(producto.getNombreImagen())){
+            throw new ProductoException("El nombre de la imágen no es válido", HttpStatus.BAD_REQUEST);
+        }
 
         return repositorio.update(producto);
     }
 
     public int eliminarProducto(Long id){
-        //validar que exista
+        //validar id
+
         return repositorio.delete(id);
     }
 
-    private Producto validarProducto(Producto producto){
+    private boolean idEsValido(){
+        //mayor a 0
+        return true;
+    }
 
-        /*validar que el producto contenga valores correctos
-          stock >= 0
-          categoría válida
-          si no está registrado en la BD id=null o id=0
-          Precio >= 0.50
-          nombreImagen no vacio
-          atributos no vacios, etc..
+    private boolean nombreEsValido(){
+        return true;
+    }
 
-          SI LA VALIDACION FALLA LANZAR PRODUCTO EXCEPTION EJ:
-          throw new ProductoException("El stock debe ser mayor o igual que 0");
-        */ 
+    private boolean imagenEsValida(String imagen){
 
-      
-        if (producto == null) {
-            throw new ProductoException("El producto no puede estar vacío.");
+        if (imagen == null) {
+            return false;
         }
-        idValido(producto);
-        stockValido(producto);
-        categoriaValida(producto);
-        precioValido(producto);
-        nombreValido(producto);
 
-        return producto;
+        String nombreMinusculas = imagen.toLowerCase();
+        return formatosImagen.stream()
+                .filter(Objects::nonNull)
+                .map(String::toLowerCase)
+                .anyMatch(nombreMinusculas::endsWith);
+    }
+
+    private boolean stockEsValido(Integer stock){
+        // mayor a 0
+        return true;
+    }
+
+    private boolean precioEsValido(BigDecimal precio){
+        return true;
+    }
+
+    private boolean categoriaEsValida(String categoria){
+        return true;
     }
 
     //El ID debe estar vacío cuando llega
