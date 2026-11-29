@@ -4,12 +4,14 @@ import java.sql.PreparedStatement;
 import java.sql.Statement;
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
+import mx.uady.proyecto_arquitectura.exceptions.ProductoException;
 import mx.uady.proyecto_arquitectura.model.Producto;
 
 @Repository 
@@ -37,7 +39,7 @@ public class ProductoRepository implements CRUD<Producto> {
 
     @Override
     public Producto create(Producto producto) {
-        String sql = "INSERT INTO inventario(id, nombre, precio, stock, nombre_imagen, categoria) values (?,?,?,?,?,?)";
+        String sql = "INSERT INTO inventario(nombre, precio, stock, nombre_imagen, categoria) values (?,?,?,?,?)";
         
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
@@ -66,21 +68,22 @@ public class ProductoRepository implements CRUD<Producto> {
 
     @Override
     public Producto read(Producto producto) {
-        String sql = "SELECT id, nombre, precio, stock, nombre_imagen, categoria FROM producto WHERE id = ?";
+        String sql = "SELECT id, nombre, precio, stock, nombre_imagen, categoria FROM inventario WHERE id = ?";
         List<Producto> resultados = jdbcTemplate.query(sql, PRODUCTO_ROW_MAPPER, producto.getId());
         return resultados.getFirst();
     }
 
     @Override
     public int delete(Long id) {
-        String sql = "DELETE FROM producto WHERE id = ?";
+        String sql = "DELETE FROM inventario WHERE id = ?";
         return jdbcTemplate.update(sql, id);
+    
     }
 
     @Override
     public Producto update(Producto producto) {
         String sql = """
-            UPDATE producto
+            UPDATE inventario
             SET nombre = ?, precio = ?, stock = ?, nombre_imagen = ?, categoria = ?
             WHERE id = ?
             """;
@@ -94,7 +97,7 @@ public class ProductoRepository implements CRUD<Producto> {
             producto.getId()
         );
         if(filasAfectadas < 1){
-            // manejar error al actualizar
+            throw new ProductoException("No se encontró un producto con ese ID", HttpStatus.NOT_FOUND);
         }
         return producto;
     }

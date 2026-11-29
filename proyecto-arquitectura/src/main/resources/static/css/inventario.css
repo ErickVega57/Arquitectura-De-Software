@@ -101,7 +101,7 @@ select:focus{
 }
 
 
-.formularioProducto div:last-child{
+.accionesFormulario{
     display: flex;
     flex-direction: row;
     gap: 1rem;
@@ -224,11 +224,76 @@ button {
     background-color: #334155;
 }
 
+.indicadorEdicion{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    background-color: #dc2626;
+    color: white;
+}
+
+.indicadorEdicion[hidden]{
+    display: none;
+}
+
+#botonCancelarEdicion{
+    flex-shrink: 0;
+    background-color: #991b1b;
+    color: white;
+}
+
+#botonCancelarEdicion:hover{
+    background-color: #7f1d1d;
+}
+
+.dialogoConfirmacion{
+    width: min(90vw, 430px);
+    border: 0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    color: #1e293b;
+    box-shadow: 0 16px 48px rgba(15, 23, 42, .25);
+}
+
+.dialogoConfirmacion::backdrop{
+    background-color: rgba(15, 23, 42, .45);
+    backdrop-filter: blur(5px);
+}
+
+.dialogoConfirmacion h2{
+    margin-top: 0;
+}
+
+.accionesConfirmacion{
+    display: flex;
+    justify-content: flex-end;
+    gap: .75rem;
+    margin-top: 1.5rem;
+}
+
+#botonCancelarEliminar{
+    background-color: #64748b;
+    color: white;
+}
+
+#botonConfirmarEliminar{
+    background-color: #dc2626;
+    color: white;
+}
+
+#mensajeConfirmacionEliminacion{
+    color: #b91c1c;
+}
+
 /* ICONOS */
 .iconoAccion{
     width: 16px;
     height: 16px;
 }
+
 #iconoEliminar{
     alt:"";
 }

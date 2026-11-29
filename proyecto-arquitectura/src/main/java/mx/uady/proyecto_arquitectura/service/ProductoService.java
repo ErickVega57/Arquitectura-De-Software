@@ -43,7 +43,9 @@ public class ProductoService {
 
     
     public Producto actualizaProducto(Producto producto){
-       // validar todos los atributos
+        if(!imagenEsValida(producto.getNombreImagen())){
+            throw new ProductoException("El nombre de la imágen no es válido", HttpStatus.BAD_REQUEST);
+        }
 
         return repositorio.update(producto);
     }

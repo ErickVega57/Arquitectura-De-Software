@@ -51,7 +51,8 @@ public class ProductoRestController {
 
     @PutMapping("/{id}")
     public ResponseEntity<?> actualizar(@PathVariable Long id, @RequestBody Producto producto) {
-        Producto actualizado = servicio.guardar(producto);
+        producto.setId(Math.toIntExact(id));
+        Producto actualizado = servicio.actualizaProducto(producto);
         return ResponseEntity.ok(
             Map.of(
                 "mensaje", "Producto actualizado correctamente",

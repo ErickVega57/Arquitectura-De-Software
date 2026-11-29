@@ -82,14 +82,16 @@
                     </select>
                 </div>
 
-                <div>
+                <div class="accionesFormulario">
                     <button type="submit" class="botonInventario" id="botonGuardarProducto">Guardar producto</button>
                     <button type="reset" class="botonInventario" id="botonLimpiarFormulario">Limpiar formulario</button>
                 </div>
 
                 <div id="indicadorEdicion" class="indicadorEdicion" hidden>
                     <span id="textoIndicadorEdicion"></span>
-                    <button type="button" id="botonCancelarEdicion">Cancelar</button>
+                    <button type="button" id="botonCancelarEdicion">
+                        <img class="iconoAccion" id="iconoCerrarIndicacionEdicion" src="/img/cerrar-icono.png" alt="Cancelar edición">
+                    </button>
                 </div>
 
             </form>
@@ -126,6 +128,21 @@
             </table>
         </section>
     </main>
+
+    <dialog
+        id="dialogoConfirmarEliminacion"
+        class="dialogoConfirmacion"
+    >
+        <h2 id="tituloConfirmacionEliminacion">Confirmar eliminación</h2>
+        <p id="mensajeDialogoEliminacion">
+            ¿Seguro que deseas eliminar <strong id="nombreProductoEliminar"></strong>?
+        </p>
+        <p id="mensajeConfirmacionEliminacion" role="alert" aria-live="polite"></p>
+        <div class="accionesConfirmacion">
+            <button type="button" id="botonCancelarEliminar">Cancelar</button>
+            <button type="button" id="botonConfirmarEliminar">Eliminar</button>
+        </div>
+    </dialog>
 
     <script src="./js/ui.js" defer></script>
     <script src="./js/api.js" defer></script>
