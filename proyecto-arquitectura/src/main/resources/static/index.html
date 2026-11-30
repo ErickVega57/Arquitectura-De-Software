@@ -12,7 +12,7 @@
     <header>
         <h1>Inventario de productos</h1>
         <nav aria-label="Navegacion principal">
-            <a href="" id="enlaceCerrarSesion">Cerrar sesion</a>
+            <a href="" id="enlaceCerrarSesion">Recargar Productos</a>
         </nav>
     </header>
 
@@ -102,13 +102,22 @@
         <section aria-labelledby="tituloListaProductos" class="seccionListaProductos">
             <h2 class="titulos" id="tituloListaProductos">Lista de productos</h2>
 
-            <label for="inputBusquedaProducto">Buscar producto</label>
-            <input
-                type="search"
-                id="inputBusquedaProducto"
-                name="busquedaProducto"
-                placeholder="Buscar por nombre o categoria"
-            >
+            <form id="formularioBusquedaProducto" class="busquedaProducto">
+                <div class="campoBusquedaProducto">
+                    <label for="inputBusquedaProducto">Buscar producto por ID</label>
+                    <input
+                        type="number"
+                        id="inputBusquedaProducto"
+                        name="idProductoBusqueda"
+                        min="1"
+                        max="2147483647"
+                        step="1"
+                        placeholder="Ingresa el ID"
+                        required
+                    >
+                </div>
+                <button type="submit" class="botonInventario" id="botonBuscarProducto">Buscar</button>
+            </form>
 
             <p class="mensaje" id="mensajeListaProductos" role="status" aria-live="polite"></p>
 

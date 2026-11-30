@@ -107,9 +107,34 @@ select:focus{
     gap: 1rem;
 }
 
+.busquedaProducto{
+    display: flex;
+    align-items: flex-end;
+    gap: .75rem;
+    margin-bottom: 1.5rem;
+}
+
+.campoBusquedaProducto{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: .4rem;
+}
+
 #inputBusquedaProducto{
     width: 100%;
-    margin-bottom: 1.5rem;
+}
+
+.busquedaProducto .botonInventario{
+    flex: 0 0 auto;
+}
+
+#botonBuscarProducto{
+    background-color: #2563eb;
+}
+
+#botonBuscarProducto:hover{
+    background-color: #143694;
 }
 
 

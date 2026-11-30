@@ -4,6 +4,7 @@ const cuerpoTabla = document.getElementById("cuerpoTablaProductos");
 function obtenerElementosInventario() {
     return {
         formularioProducto: document.querySelector("#formularioProducto"),
+        formularioBusquedaProducto: document.querySelector("#formularioBusquedaProducto"),
         inputIdProducto: document.querySelector("#inputIdProducto"),
         inputNombreProducto: document.querySelector("#inputNombreProducto"),
         inputPrecioProducto: document.querySelector("#inputPrecioProducto"),
@@ -11,6 +12,7 @@ function obtenerElementosInventario() {
         inputCategoriaProducto: document.querySelector("#inputCategoriaProducto"),
         inputImagenProducto: document.querySelector("#inputImagenProducto"),
         inputBusquedaProducto: document.querySelector("#inputBusquedaProducto"),
+        botonBuscarProducto: document.querySelector("#botonBuscarProducto"),
         cuerpoTablaProductos: document.querySelector("#cuerpoTablaProductos"),
         mensajeFormularioProducto: document.querySelector("#mensajeFormularioProducto"),
         mensajeListaProductos: document.querySelector("#mensajeListaProductos"),
@@ -29,6 +31,55 @@ function obtenerElementosInventario() {
 const elementosInventario = obtenerElementosInventario();
 let listaProductos = [];
 let idProductoPendiente = null;
+
+elementosInventario.formularioBusquedaProducto.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+    window.interfazInventario.limpiarMensaje(elementosInventario.mensajeListaProductos);
+
+    const id = Number(elementosInventario.inputBusquedaProducto.value);
+    if (!Number.isSafeInteger(id) || id < 1 || id > 2147483647) {
+        window.interfazInventario.mostrarMensaje(
+            elementosInventario.mensajeListaProductos,
+            "Ingresa un ID entero positivo válido."
+        );
+        return;
+    }
+
+    const textoBotonOriginal = elementosInventario.botonBuscarProducto.textContent;
+    elementosInventario.botonBuscarProducto.disabled = true;
+    elementosInventario.botonBuscarProducto.textContent = "Buscando...";
+    listaProductos = [];
+    cuerpoTabla.replaceChildren();
+    window.interfazInventario.mostrarMensaje(
+        elementosInventario.mensajeListaProductos,
+        "Buscando producto..."
+    );
+
+    try {
+        const resultado = await consultarProducto(id);
+        if (!resultado.producto) {
+            throw new Error("La API no devolvió el producto solicitado.");
+        }
+
+        listaProductos = [resultado.producto];
+        window.interfazInventario.mostrarTablaProductos(cuerpoTabla, listaProductos);
+        window.interfazInventario.mostrarMensaje(
+            elementosInventario.mensajeListaProductos,
+            resultado.mensaje || `Producto con ID ${id} encontrado.`
+        );
+    } catch (error) {
+        console.error(error);
+        listaProductos = [];
+        cuerpoTabla.replaceChildren();
+        window.interfazInventario.mostrarMensaje(
+            elementosInventario.mensajeListaProductos,
+            error.message
+        );
+    } finally {
+        elementosInventario.botonBuscarProducto.disabled = false;
+        elementosInventario.botonBuscarProducto.textContent = textoBotonOriginal;
+    }
+});
 
 elementosInventario.botonCancelarEdicion.addEventListener("click", () => {
     window.interfazInventario.limpiarFormularioProducto(elementosInventario);
