@@ -12,6 +12,7 @@ import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
 import mx.uady.proyecto_arquitectura.exceptions.ProductoException;
+import mx.uady.proyecto_arquitectura.model.Categoria;
 import mx.uady.proyecto_arquitectura.model.Producto;
 
 @Repository 
@@ -25,7 +26,7 @@ public class ProductoRepository implements CRUD<Producto> {
         rs.getBigDecimal("precio"),
         rs.getInt("stock"),
         rs.getString("nombre_imagen"),
-        rs.getString("categoria")
+        Categoria.fromString(rs.getString("categoria"))
     );
 
     public ProductoRepository(JdbcTemplate jdbcTemplate) {
@@ -49,7 +50,7 @@ public class ProductoRepository implements CRUD<Producto> {
             ps.setBigDecimal(2, producto.getPrecio());
             ps.setInt(3, producto.getStock());
             ps.setString(4, producto.getNombreImagen());
-            ps.setString(5, producto.getCategoria());
+            ps.setString(5, producto.getCategoria().getNombre());
             return ps;
         }, keyHolder);
 
@@ -70,14 +71,23 @@ public class ProductoRepository implements CRUD<Producto> {
     public Producto read(Producto producto) {
         String sql = "SELECT id, nombre, precio, stock, nombre_imagen, categoria FROM inventario WHERE id = ?";
         List<Producto> resultados = jdbcTemplate.query(sql, PRODUCTO_ROW_MAPPER, producto.getId());
+        if (resultados.isEmpty()) {
+            throw new ProductoException("No se encontró un producto con ese ID", HttpStatus.NOT_FOUND);
+        }
         return resultados.getFirst();
     }
 
     @Override
-    public int delete(Long id) {
+    public Long delete(Long id) {
         String sql = "DELETE FROM inventario WHERE id = ?";
-        return jdbcTemplate.update(sql, id);
-    
+        
+        int filasAfectadas = jdbcTemplate.update(sql, id);
+
+        if(filasAfectadas == 0){
+            throw new ProductoException("No se encontró un producto con ese ID", HttpStatus.NOT_FOUND);
+        }
+
+        return id;
     }
 
     @Override
@@ -93,7 +103,7 @@ public class ProductoRepository implements CRUD<Producto> {
             producto.getPrecio(),
             producto.getStock(),
             producto.getNombreImagen(),
-            producto.getCategoria(),
+            producto.getCategoria().getNombre(),
             producto.getId()
         );
         if(filasAfectadas < 1){

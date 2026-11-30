@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import mx.uady.proyecto_arquitectura.exceptions.ProductoException;
 import mx.uady.proyecto_arquitectura.model.Producto;
 import mx.uady.proyecto_arquitectura.service.ProductoService;
 
@@ -38,6 +39,17 @@ public class ProductoRestController {
         );
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<?> obtenerPorId(@PathVariable Long id) {
+        Producto producto = servicio.obtenerPorId(id);
+        return ResponseEntity.ok(
+            Map.of(
+                "mensaje", "Producto consultado correctamente",
+                "producto", producto
+            )
+        );
+    }
+
     @PostMapping
     public ResponseEntity<?> crear(@RequestBody Producto producto) {
         Producto creado = servicio.guardar(producto);
@@ -51,7 +63,13 @@ public class ProductoRestController {
 
     @PutMapping("/{id}")
     public ResponseEntity<?> actualizar(@PathVariable Long id, @RequestBody Producto producto) {
-        producto.setId(Math.toIntExact(id));
+        if (id == null || id < 1 || id > Integer.MAX_VALUE) {
+            throw new ProductoException("El ID del producto debe ser un entero positivo", HttpStatus.BAD_REQUEST);
+        }
+        if (producto == null) {
+            throw new ProductoException("El producto es requerido", HttpStatus.BAD_REQUEST);
+        }
+        producto.setId(id.intValue());
         Producto actualizado = servicio.actualizaProducto(producto);
         return ResponseEntity.ok(
             Map.of(

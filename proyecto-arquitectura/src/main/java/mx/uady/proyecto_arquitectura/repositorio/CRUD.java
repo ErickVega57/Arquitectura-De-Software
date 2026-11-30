@@ -4,6 +4,6 @@ public interface CRUD<T> {
 
     T create(T entidad);
     T read(T entidad);
-    int delete(Long id);
+    Long delete(Long id);
     T update(T entidad);
 }

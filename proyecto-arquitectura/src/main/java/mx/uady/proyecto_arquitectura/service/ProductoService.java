@@ -1,9 +1,8 @@
 package mx.uady.proyecto_arquitectura.service;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
-
-import java.math.BigDecimal;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -31,37 +30,54 @@ public class ProductoService {
         return repositorio.obtenerTodos();
     }
 
-    public Producto guardar(Producto producto){
-        // no se valida id
-        if(!imagenEsValida(producto.getNombreImagen())){
-            throw new ProductoException("El nombre de la imágen no es válido", HttpStatus.BAD_REQUEST);
+    public Producto obtenerPorId(Long id) {
+        idValido(id);
+        if (id > Integer.MAX_VALUE) {
+            throw new ProductoException("El ID del producto debe ser un entero positivo", HttpStatus.BAD_REQUEST);
         }
+        Producto consulta = new Producto();
+        consulta.setId(id.intValue());
+        return repositorio.read(consulta);
+    }
+
+    public Producto guardar(Producto producto){
+        productoRequerido(producto);
+
+        nombreValido(producto);
+        precioValido(producto);
+        stockValido(producto);
+        imagenValida(producto);
+        categoriaValida(producto);
+        
 
         return repositorio.create(producto);
     }
 
     
     public Producto actualizaProducto(Producto producto){
-        if(!imagenEsValida(producto.getNombreImagen())){
-            throw new ProductoException("El nombre de la imágen no es válido", HttpStatus.BAD_REQUEST);
-        }
+        productoRequerido(producto);
+        idValido(producto);
+        nombreValido(producto);
+        precioValido(producto);
+        stockValido(producto);
+        imagenValida(producto);
+        categoriaValida(producto);
 
         return repositorio.update(producto);
     }
 
-    public int eliminarProducto(Long id){
-        //validar id
-
+    public Long eliminarProducto(Long id){
+        idValido(id);
+        if (id > Integer.MAX_VALUE) {
+            throw new ProductoException("El ID del producto debe ser un entero positivo", HttpStatus.BAD_REQUEST);
+        }
         return repositorio.delete(id);
     }
 
-    private boolean idEsValido(){
-        //mayor a 0
-        return true;
-    }
-
-    private boolean nombreEsValido(){
-        return true;
+    private void productoRequerido(Producto producto) {
+        if (producto == null) {
+            throw new ProductoException("El producto es requerido.", HttpStatus.BAD_REQUEST);
+        }
     }
 
     private boolean imagenEsValida(String imagen){
@@ -77,52 +93,54 @@ public class ProductoService {
                 .anyMatch(nombreMinusculas::endsWith);
     }
 
-    private boolean stockEsValido(Integer stock){
-        // mayor a 0
-        return true;
-    }
-
-    private boolean precioEsValido(BigDecimal precio){
-        return true;
-    }
-
-    private boolean categoriaEsValida(String categoria){
-        return true;
+    private void imagenValida(Producto producto){
+        if(!imagenEsValida(producto.getNombreImagen())){
+            throw new ProductoException("El nombre de la imágen no es válido", HttpStatus.BAD_REQUEST);
+        }
     }
 
     //El ID debe estar vacío cuando llega
     private void idValido(Producto producto) {
         if (producto.getId() == null || producto.getId() <= 0) {
-            throw new ProductoException("El ID debe ser válido para actualizar.");
+            throw new ProductoException("El ID debe ser válido para actualizar.", HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    private void idValido(Long id){
+        if (id == null || id <= 0) {
+            throw new ProductoException("El ID del producto debe ser un entero positivo", HttpStatus.BAD_REQUEST);
         }
     }
 
     private void stockValido(Producto producto){
         
         if (producto.getStock() == null) {
-            throw new ProductoException("El stock es obligatorio.");
+            throw new ProductoException("El stock es obligatorio.", HttpStatus.BAD_REQUEST);
         }
 
         if (producto.getStock() < 0) {
-            throw new ProductoException("El stock debe ser mayor o igual a 0.");
+            throw new ProductoException("El stock debe ser mayor o igual a 0.", HttpStatus.BAD_REQUEST);
         }
     }
 
     private void categoriaValida(Producto producto){
         if (producto.getCategoria() == null) {
-            throw new ProductoException("La categoría es obligatoria.");
+            throw new ProductoException("La categoría es obligatoria.", HttpStatus.BAD_REQUEST);
         }
     }
 
     private void precioValido(Producto producto){
+        if (producto.getPrecio() == null) {
+            throw new ProductoException("El precio es obligatorio.", HttpStatus.BAD_REQUEST);
+        }
         if (producto.getPrecio().compareTo(new BigDecimal("0.50")) < 0) {
-            throw new ProductoException("El precio debe ser mayor o igual a $0.50.");
+            throw new ProductoException("El precio debe ser mayor o igual a $0.50.", HttpStatus.BAD_REQUEST);
         }
     }
 
     private void nombreValido(Producto producto) {
         if (producto.getNombre() == null || producto.getNombre().trim().isEmpty()) {
-            throw new ProductoException("El nombre del producto es obligatorio.");
+            throw new ProductoException("El nombre del producto es obligatorio.", HttpStatus.BAD_REQUEST);
         }
     }
 

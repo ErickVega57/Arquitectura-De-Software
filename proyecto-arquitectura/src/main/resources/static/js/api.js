@@ -12,7 +12,22 @@ async function cargarProductos(){
         throw new Error(datos.mensaje || `Error al cargar productos: ${respuesta.status}`);
     }
 
-    return datos.productos ?? [];
+    if (!Array.isArray(datos.productos)) {
+        throw new Error("Respuesta de la API inválida: se esperaba una lista en 'productos'.");
+    }
+
+    return datos.productos;
+}
+
+async function consultarProducto(id){
+    const respuesta = await fetch(`${API_URL}/${encodeURIComponent(id)}`);
+    const datos = await respuesta.json();
+
+    if (!respuesta.ok) {
+        throw new Error(datos.mensaje || `Error al consultar producto: ${respuesta.status}`);
+    }
+
+    return datos;
 }
 
 async function registrarProducto(producto){
@@ -20,7 +35,10 @@ async function registrarProducto(producto){
 }
 
 async function actualizarProducto(id, producto){
-    return enviarProducto(`${API_URL}/${encodeURIComponent(id)}`, "PUT", producto);
+    const productoActualizado = { ...producto };
+    delete productoActualizado.id;
+
+    return enviarProducto(`${API_URL}/${encodeURIComponent(id)}`, "PUT", productoActualizado);
 }
 
 async function guardarProducto(producto){

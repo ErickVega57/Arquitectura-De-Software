@@ -1,5 +1,6 @@
 package mx.uady.proyecto_arquitectura.model;
 
+
 import java.math.BigDecimal;
 
 public class Producto {
